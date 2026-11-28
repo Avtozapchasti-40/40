@@ -47,6 +47,10 @@ tr.today td{background:#ffe0e0;font-weight:bold;color:#333}
 .photo span{display:block;font-size:11px;margin-top:5px}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:16px;cursor:pointer}
 #lb img{max-width:100%;max-height:100%;border:6px solid #fff}
+.news{margin-bottom:14px}
+.news:last-child{margin-bottom:0}
+.news h2{font-size:17px;border-bottom:1px dotted #d01a1a}
+.news p{margin:0}
 @media(max-width:800px){#cols{flex-direction:column}#side{width:100%}#top .tel{position:static;text-align:left;margin-top:6px}#top h1{font-size:30px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -92,9 +96,8 @@ tr.today td{background:#ffe0e0;font-weight:bold;color:#333}
 </div></div>
 
 <div class="box" id="news"><h3>Новости</h3><div class="in">
-<div style="font-size:11px;color:#888;margin-bottom:2px">26.11.2026 <span style="background:#d01a1a;color:#fff;font-weight:bold;padding:0 5px;border-radius:3px;margin-left:4px">LAST</span></div>
-<h2 style="font-size:17px;border-bottom:1px dotted #d01a1a">Мы переехали!</h2>
-<p style="margin:0">Теперь наш магазин находится на новой локации.</p>
+<!-- НОВЫЕ НОВОСТИ ДОБАВЛЯТЬ СЮДА, СВЕРХУ -->
+<div class="news" data-date="2026-11-26"><h2>Мы переехали!</h2><p>Теперь наш магазин находится на новой локации.</p></div>
 </div></div>
 
 <div class="box" id="assort"><h3>Ассортимент</h3><div class="in">
@@ -120,7 +123,7 @@ tr.today td{background:#ffe0e0;font-weight:bold;color:#333}
 <div class="box" id="contacts"><h3>Контакты</h3><div class="in">
 <p><b>Адрес:</b> Калужская область, г. Жиздра, ул. Урицкого, д. 4</p>
 <p><b>Телефон:</b> +7 (910) 607-24-00</p>
-<a class="btn" href="tel:+79106078181">Позвонить</a>
+<a class="btn" href="tel:+79106072400">Позвонить</a>
 </div></div>
 
 <div class="box"><h3>График работы</h3><div class="in">
@@ -159,6 +162,17 @@ document.getElementById('yr').textContent=d.getFullYear();
 tick();setInterval(tick,1000);
 var d=new Date().getDay(),rows=document.querySelectorAll('#sched tr');
 rows[d===0?7:d].className='today';
+var t0=new Date();t0=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+function badge(x,c){return '<span style="background:'+c+';color:#fff;font-weight:bold;padding:0 5px;border-radius:3px;margin-left:4px">'+x+'</span>'}
+var items=document.querySelectorAll('#news .news');
+for(var i=0;i<items.length;i++){
+var s=items[i].getAttribute('data-date').split('-');
+var diff=Math.round((t0-new Date(+s[0],+s[1]-1,+s[2]))/86400000);
+var line=document.createElement('div');
+line.style.cssText='font-size:11px;color:#888;margin-bottom:2px';
+line.innerHTML=s[2]+'.'+s[1]+'.'+s[0]+(diff>=0&&diff<3?badge('NEW','#d01a1a'):'')+(i===0?badge('LAST','#1f5fae'):'');
+items[i].insertBefore(line,items[i].firstChild);
+}
 var lb=document.getElementById('lb');
 document.getElementById('ph').onclick=function(){lb.querySelector('img').src=this.querySelector('img').src;lb.style.display='flex'};
 lb.onclick=function(){lb.style.display='none'};
